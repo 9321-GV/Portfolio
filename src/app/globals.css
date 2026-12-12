@@ -1,8 +1,8 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #0a0a0a;
+  --foreground: #0a0a0a;
 }
 
 @theme inline {
@@ -12,15 +12,145 @@
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  min-height: 100%;
 }
 
 body {
+  margin: 0;
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
 }
+
+button {
+  cursor: pointer;
+}
+
+.liquid-gate {
+  isolation: isolate;
+  background: #0a0a0a;
+  will-change: transform;
+}
+
+.welcome-grid {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  grid-template-columns: repeat(10, minmax(0, 1fr));
+  grid-template-rows: repeat(10, minmax(0, 1fr));
+  overflow: hidden;
+}
+
+.welcome-tile {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  font-family: var(--font-space-grotesk), sans-serif;
+  font-size: clamp(0.55rem, 1.55vw, 1.65rem);
+  font-weight: 700;
+  line-height: 0.9;
+  letter-spacing: -0.08em;
+  -webkit-text-stroke: 1.1px #0a0a0a;
+  paint-order: stroke fill;
+  color: #fff;
+  text-align: center;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.welcome-tile-yellow {
+  background: #ffd400;
+}
+
+.welcome-tile-black {
+  background: #0a0a0a;
+}
+
+.welcome-grid-magnified {
+  z-index: 0;
+  transform-origin: center;
+}
+
+.lens-viewport {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: inherit;
+}
+
+.lens-viewport .welcome-grid {
+  top: 50%;
+  left: 50%;
+  margin-top: -50vh;
+  margin-left: -50vw;
+}
+
+.liquid-lens {
+  position: relative;
+  width: min(280px, calc(100vw - 32px));
+  height: 122px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.66);
+  border-radius: 9999px;
+  box-shadow:
+    inset 0 2px 6px rgba(255, 255, 255, 0.75),
+    inset -3px -5px 10px rgba(0, 0, 0, 0.2),
+    -2px 0 6px rgba(255, 0, 60, 0.45),
+    2px 0 6px rgba(0, 225, 255, 0.55),
+    0 20px 40px rgba(0, 0, 0, 0.45);
+  will-change: transform;
+}
+
+.lens-rim {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  border: 2px solid transparent;
+  border-radius: inherit;
+  background:
+    linear-gradient(135deg, rgba(255, 255, 255, 0.78), rgba(255, 0, 60, 0.38) 28%, rgba(255, 255, 255, 0.12) 54%, rgba(0, 225, 255, 0.62)) border-box;
+  -webkit-mask: linear-gradient(#fff 0 0) padding-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  filter: url("#liquid-glass-refraction");
+  pointer-events: none;
+}
+
+.enter-button {
+  border: 4px solid #0a0a0a;
+  background: #fff;
+  color: #0a0a0a;
+  box-shadow:
+    0 5px 0 rgba(10, 10, 10, 0.88),
+    0 14px 28px rgba(0, 0, 0, 0.28);
+}
+
+@media (max-width: 640px) {
+  .welcome-grid {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+
+  .welcome-grid > .welcome-tile:nth-child(n + 51) {
+    display: none;
+  }
+
+  .welcome-tile {
+    font-size: clamp(0.5rem, 2.5vw, 0.875rem);
+  }
+
+  .liquid-lens {
+    height: 104px;
+  }
+}
+
